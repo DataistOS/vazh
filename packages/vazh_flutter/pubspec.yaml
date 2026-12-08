@@ -1,0 +1,22 @@
+# General Section (Metadata)
+name: vazh_flutter
+description: "Flutter client package for consuming Vazh localization bundles and parameterized strings"
+homepage: https://github.com/DataistOS/vazh
+version: 0.1.0
+publish_to: 'none'
+
+# Environment
+environment:
+  sdk: ^3.8.1
+  flutter: ">=3.24.0"
+
+# Dependencies
+dependencies:
+  flutter:
+    sdk: flutter
+
+# Development Dependencies
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

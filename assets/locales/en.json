@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "locale": "en",
+    "direction": "ltr",
+    "version": "0.1.0",
+    "isSource": false
+  },
+  "entries": {
+    "core.actions.save": {
+      "value": "Save",
+      "description": "Save button label",
+      "status": "approved"
+    },
+    "auth.login.welcome_user": {
+      "value": "Welcome, {name}",
+      "description": "Welcome message after login",
+      "params": [
+        "name"
+      ],
+      "status": "approved"
+    }
+  }
+}

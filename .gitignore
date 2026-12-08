@@ -1,0 +1,79 @@
+# Miscellaneous temporary, backup, and editor artifacts.
+*.class
+*.log
+*.pyc
+*.swp
+*.swo
+*.iml
+*.ipr
+*.iws
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+.thrifty/
+logs/
+*.tmp
+*.bak
+
+# IDE configuration; keep shared workspace files tracked.
+.idea/
+.vscode/
+!*.code-workspace
+
+# Flutter, Dart, and Pub generated or cached outputs.
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# Android build artifacts and local/signing properties.
+android/**/captures/
+android/**/jniLibs/
+android/.cxx/
+android/local.properties
+android/key.properties
+
+# iOS and macOS CocoaPods and generated Flutter build files.
+ios/**/Pods/
+ios/**/.symlinks/
+ios/**/Flutter/ephemeral/
+ios/**/Flutter/Flutter.podspec
+ios/**/Flutter/Generated.xcconfig
+ios/**/Flutter/flutter_export_environment.sh
+ios/**/Flutter/App.framework
+ios/**/Flutter/Flutter.framework
+macos/**/Pods/
+macos/**/.symlinks/
+macos/**/Flutter/ephemeral/
+macos/**/Flutter/Generated.xcconfig
+macos/**/Flutter/flutter_export_environment.sh
+
+# Desktop and web generated or coverage artifacts.
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+web/coverage/
+
+# Python bytecode, virtual environments, and tool caches.
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local secrets and environment files; keep the template example tracked.
+.env
+.env.*
+!.env.example

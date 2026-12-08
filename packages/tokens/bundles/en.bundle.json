@@ -1,0 +1,9 @@
+{
+  "locale": "en",
+  "direction": "ltr",
+  "version": "0.1.0",
+  "strings": {
+    "core.actions.save": "Save",
+    "auth.login.welcome_user": "Welcome, {name}"
+  }
+}

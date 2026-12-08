@@ -1,0 +1,40 @@
+# General Section (Metadata)
+name: vazh
+description: "Vazh: Single source of truth for language, translations, and localization across the ecosystem"
+homepage: https://github.com/DataistOS/vazh
+issue_tracker: https://github.com/DataistOS/vazh/issues
+version: 0.1.0+1
+publish_to: 'none'
+
+# Environment
+environment:
+  sdk: ^3.8.1
+
+# Dependencies
+dependencies:
+  flutter:
+    sdk: flutter
+  # Localizations
+  flutter_localizations:
+    sdk: flutter
+
+  # Formatting & Parsing
+  # Intl
+  intl: ^0.20.2
+
+# Development Dependencies
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Linter / Code Style
+  flutter_lints: ^5.0.0
+
+# Flutter specific configurations
+flutter:
+  uses-material-design: true
+
+  # Assets & Resources
+  assets:
+    - assets/locales/
+    - assets/schemas/
+    - assets/glossary/

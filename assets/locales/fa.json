@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "locale": "fa",
+    "direction": "rtl",
+    "version": "0.1.0"
+  },
+  "entries": {
+    "core.actions.save": {
+      "value": "ذخیره",
+      "description": "متن دکمه ذخیره در فرم‌ها و دیالوگ‌ها",
+      "status": "approved"
+    },
+    "auth.login.welcome_user": {
+      "value": "خوش آمدید، {name}",
+      "description": "پیام خوش‌آمدگویی بالای داشبورد پس از ورود",
+      "params": ["name"],
+      "status": "approved"
+    }
+  }
+}

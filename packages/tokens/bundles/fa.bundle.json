@@ -1,0 +1,9 @@
+{
+  "locale": "fa",
+  "direction": "rtl",
+  "version": "0.1.0",
+  "strings": {
+    "core.actions.save": "ذخیره",
+    "auth.login.welcome_user": "خوش آمدید، {name}"
+  }
+}

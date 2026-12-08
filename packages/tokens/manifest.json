@@ -1,0 +1,13 @@
+{
+  "name": "vazh",
+  "version": "0.1.0",
+  "defaultLocale": "fa",
+  "locales": [
+    "fa",
+    "en"
+  ],
+  "bundles": {
+    "fa": "bundles/fa.bundle.json",
+    "en": "bundles/en.bundle.json"
+  }
+}
