@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "vazh — Application & Package Structure",
+    "subtitle": "Management UI screens, services, models, token bundles, and vazh_flutter client package",
+    "output": "docs/architecture/archify/html/02-structure.html"
+  },
+  "components": [
+    {
+      "id": "app_screens",
+      "type": "frontend",
+      "label": "lib/screens & widgets",
+      "sublabel": "workspace · entries · editor · tokens",
+      "pos": [
+        50,
+        120
+      ],
+      "size": [
+        230,
+        65
+      ],
+      "tag": "ui layer"
+    },
+    {
+      "id": "app_services",
+      "type": "backend",
+      "label": "lib/services",
+      "sublabel": "locale_loader · validator · token_service",
+      "pos": [
+        345,
+        120
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "domain logic"
+    },
+    {
+      "id": "app_models",
+      "type": "database",
+      "label": "lib/models",
+      "sublabel": "entry · document · meta · token · issue",
+      "pos": [
+        645,
+        120
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "models"
+    },
+    {
+      "id": "tokens_pkg",
+      "type": "database",
+      "label": "packages/tokens",
+      "sublabel": "manifest.json · en/fa.bundle.json",
+      "pos": [
+        190,
+        300
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "bundles"
+    },
+    {
+      "id": "flutter_sdk",
+      "type": "frontend",
+      "label": "packages/vazh_flutter",
+      "sublabel": "client · provider · formatter · generated",
+      "pos": [
+        495,
+        300
+      ],
+      "size": [
+        245,
+        65
+      ],
+      "tag": "client sdk"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Core App & Packages",
+      "wraps": [
+        "app_screens",
+        "app_services",
+        "app_models",
+        "tokens_pkg",
+        "flutter_sdk"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "app_screens",
+      "to": "app_services",
+      "label": "actions & checks",
+      "variant": "emphasis"
+    },
+    {
+      "from": "app_services",
+      "to": "app_models",
+      "label": "typed entities",
+      "variant": "dashed",
+      "labelAt": [
+        612,
+        95
+      ]
+    },
+    {
+      "from": "tokens_pkg",
+      "to": "flutter_sdk",
+      "label": "bundle consumption",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Modular Separation",
+      "items": [
+        "Management UI separates workspace, entries list, entry editor, and access token screens",
+        "vazh_flutter encapsulates formatting, client lookup, provider state, and generated string accessors"
+      ]
+    }
+  ]
+}

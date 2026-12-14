@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "vazh — UI & Validation States",
+    "subtitle": "Workspace overview, entry editing, validation issue banners, and status badges",
+    "output": "docs/architecture/archify/html/04-states.html"
+  },
+  "components": [
+    {
+      "id": "workspace_state",
+      "type": "frontend",
+      "label": "Workspace Overview",
+      "sublabel": "Locale summary & navigation",
+      "pos": [50, 195],
+      "size": [210, 65],
+      "tag": "overview"
+    },
+    {
+      "id": "entries_state",
+      "type": "frontend",
+      "label": "Entries & Editor",
+      "sublabel": "Browse, filter & edit translations",
+      "pos": [325, 115],
+      "size": [215, 65],
+      "tag": "editing"
+    },
+    {
+      "id": "issues_state",
+      "type": "external",
+      "label": "Validation Banner",
+      "sublabel": "ValidationIssue warnings & errors",
+      "pos": [605, 115],
+      "size": [220, 65],
+      "tag": "diagnostics"
+    },
+    {
+      "id": "status_state",
+      "type": "frontend",
+      "label": "Status Badges & Tokens",
+      "sublabel": "Entry status & access token state",
+      "pos": [325, 290],
+      "size": [220, 65],
+      "tag": "status"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Management App States",
+      "wraps": ["workspace_state", "entries_state", "issues_state", "status_state"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "workspace_state",
+      "to": "entries_state",
+      "label": "open entries",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "entries_state",
+      "to": "issues_state",
+      "label": "surface issues",
+      "variant": "dashed"
+    },
+    {
+      "from": "workspace_state",
+      "to": "status_state",
+      "label": "inspect status",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Quality Feedback",
+      "items": [
+        "ValidationBanner highlights translation or schema issues directly during editing",
+        "StatusBadge reflects entry readiness across screens"
+      ]
+    }
+  ]
+}

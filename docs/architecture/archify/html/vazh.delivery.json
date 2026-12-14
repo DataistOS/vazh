@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "369535d5-eaed-455f-a74e-1c4696fdcfba",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/vazh/docs/architecture/archify/json/vazh.architecture.json",
+  "output": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/vazh/docs/architecture/archify/html/vazh.html",
+  "specification": {
+    "sha256": "b5d0a37727f18bcfee76c580819500ee14baa887714eccb43e514a63b09c3bfd",
+    "bytes": 1749
+  },
+  "artifact": {
+    "sha256": "c3524ce58948975c7e2e22eb43472a52745004d2167da4ee1b3389c8cd53e7d8",
+    "bytes": 930263
+  }
+}

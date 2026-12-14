@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "vazh — System Context & Boundaries",
+    "subtitle": "Localization management app, locale/glossary/schema assets, build script, token bundles, and Flutter SDK",
+    "output": "docs/architecture/archify/html/01-context.html"
+  },
+  "components": [
+    {
+      "id": "author",
+      "type": "external",
+      "label": "Translator / Maintainer",
+      "sublabel": "Edits entries, glossary & tokens",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "tag": "actor"
+    },
+    {
+      "id": "vazh_ui",
+      "type": "frontend",
+      "label": "vazh Flutter App",
+      "sublabel": "Workspace, entries, editor & tokens UI",
+      "pos": [
+        315,
+        115
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "management ui"
+    },
+    {
+      "id": "assets_store",
+      "type": "database",
+      "label": "Assets & Schemas",
+      "sublabel": "locales (en/fa) · glossary · schema",
+      "pos": [
+        315,
+        290
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "source assets"
+    },
+    {
+      "id": "build_pipeline",
+      "type": "backend",
+      "label": "scripts/build_vazh.py",
+      "sublabel": "Validate, bundle & generate strings",
+      "pos": [
+        610,
+        200
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "generator"
+    },
+    {
+      "id": "consumer_sdk",
+      "type": "frontend",
+      "label": "tokens & vazh_flutter",
+      "sublabel": "bundles · manifest · client & provider",
+      "pos": [
+        895,
+        200
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "outputs"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "vazh Localization Ecosystem",
+      "wraps": [
+        "vazh_ui",
+        "assets_store",
+        "build_pipeline",
+        "consumer_sdk"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "author",
+      "to": "vazh_ui",
+      "label": "manage translations",
+      "variant": "emphasis"
+    },
+    {
+      "from": "vazh_ui",
+      "to": "assets_store",
+      "label": "load & validate",
+      "variant": "dashed"
+    },
+    {
+      "from": "assets_store",
+      "to": "build_pipeline",
+      "label": "source definitions",
+      "variant": "emphasis",
+      "labelAt": [
+        632,
+        282
+      ]
+    },
+    {
+      "from": "build_pipeline",
+      "to": "consumer_sdk",
+      "label": "bundles & codegen",
+      "variant": "emphasis",
+      "labelAt": [
+        865,
+        175
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Source-to-SDK Pipeline",
+      "items": [
+        "Locale JSON assets (en.json, fa.json), glossary terms, and entry.schema.json feed validation and generation",
+        "scripts/build_vazh.py produces packages/tokens bundles and vazh_strings.g.dart for vazh_flutter"
+      ]
+    }
+  ]
+}

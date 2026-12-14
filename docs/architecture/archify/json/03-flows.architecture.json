@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "vazh — Core Workflows",
+    "subtitle": "Editing locale entries, running validation & token checks, and building bundles + Dart accessors",
+    "output": "docs/architecture/archify/html/03-flows.html"
+  },
+  "components": [
+    {
+      "id": "load_locales",
+      "type": "backend",
+      "label": "Load Locale & Glossary",
+      "sublabel": "Read en.json, fa.json & terms.json",
+      "pos": [45, 195],
+      "size": [215, 65],
+      "tag": "step 1"
+    },
+    {
+      "id": "edit_validate",
+      "type": "frontend",
+      "label": "Edit & Validate Entries",
+      "sublabel": "Editor screen & EntryValidatorService",
+      "pos": [320, 195],
+      "size": [225, 65],
+      "tag": "step 2"
+    },
+    {
+      "id": "token_guard",
+      "type": "security",
+      "label": "Token & Schema Check",
+      "sublabel": "TokenService & entry.schema.json",
+      "pos": [605, 115],
+      "size": [220, 65],
+      "tag": "step 3"
+    },
+    {
+      "id": "build_codegen",
+      "type": "backend",
+      "label": "build_vazh.py Output",
+      "sublabel": "Bundles & vazh_strings.g.dart",
+      "pos": [605, 290],
+      "size": [220, 65],
+      "tag": "step 4"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Authoring & Build Flow",
+      "wraps": ["load_locales", "edit_validate", "token_guard", "build_codegen"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "load_locales",
+      "to": "edit_validate",
+      "label": "populate workspace",
+      "variant": "emphasis"
+    },
+    {
+      "from": "edit_validate",
+      "to": "token_guard",
+      "label": "verify rules",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "token_guard",
+      "to": "build_codegen",
+      "label": "emit artifacts",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Validation & Codegen",
+      "items": [
+        "Entries are checked against validation rules before generating locale bundles",
+        "Generated Dart string accessors keep Flutter consumers type-safe"
+      ]
+    }
+  ]
+}

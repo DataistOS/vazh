@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2026-12-14
+
+### Added
+- Added the Archify architecture build pipeline (`docs/architecture/archify/archify-build.sh`) with Google-style English comments to validate and deliver architecture JSON views as HTML artifacts and generate `index.html`.
+- Added five validated Archify architecture views for `vazh`: `01-context`, `02-structure`, `03-flows`, `04-states`, and `vazh`.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
